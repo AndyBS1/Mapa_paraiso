@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa del cantón de Paraíso, Cartago</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>html, body, #mapa { height: 100%; margin: 0; }</style>
+</head>
+<body>
+  <div id="mapa" aria-label="Mapa del cantón de Paraíso"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const canton = L.latLngBounds([9.55, -83.90], [9.91, -83.62]);
+    const centro = L.latLngBounds([9.834, -83.872], [9.844, -83.860]);
+    const mapa = L.map('mapa', {
+      minZoom: 10, maxZoom: 18, maxBounds: canton.pad(0.15)
+    }).fitBounds(canton);
+    const tiles = './tiles/{z}/{x}/{y}.png';
+    const opciones = { tms: false, noWrap: true };
+    L.tileLayer(tiles, {
+      ...opciones, bounds: canton, minZoom: 10, maxZoom: 18, maxNativeZoom: 16,
+    }).addTo(mapa);
+    L.tileLayer(tiles, {
+      ...opciones, bounds: centro, minZoom: 17, maxZoom: 18, zIndex: 2
+    }).addTo(mapa);
+    L.control.scale({ imperial: false }).addTo(mapa);
+  </script>
+</body>
+</html>
